@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOM DIA DEUS!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.25); backdrop-filter: blur(2px);
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.35);
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff7e00, #ff0066, #6a00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .data {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .frase {
+      font-size: 24px;
+      line-height: 1.5;
+      color: #222;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .versiculo {
+      font-size: 20px;
+      color: #8b0000;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .bomdia {
+      font-size: 30px;
+      color: #0a58ca;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BOM DIA DEUS!</h1>
+    <div class="data" id="data"></div>
+    <div class="frase" id="frase"></div>
+    <div class="versiculo" id="versiculo"></div>
+    <div class="bomdia">Bom dia! Que Deus abençoe seu dia.</div>
+  </div>
+
+  <script>
+    const fundos = [
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80"
+    ];
+
+    const mensagens = [
+      {
+        texto: "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.",
+        ref: "Salmos 37:5"
+      },
+      {
+        texto: "O Senhor é o meu pastor; nada me faltará.",
+        ref: "Salmos 23:1"
+      },
+      {
+        texto: "Tudo posso naquele que me fortalece.",
+        ref: "Filipenses 4:13"
+      },
+      {
+        texto: "Confia no Senhor de todo o teu coração.",
+        ref: "Provérbios 3:5"
+      },
+      {
+        texto: "Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.",
+        ref: "Salmos 118:24"
+      },
+      {
+        texto: "Buscai primeiro o Reino de Deus e a sua justiça.",
+        ref: "Mateus 6:33"
+      },
+      {
+        texto: "Se Deus é por nós, quem será contra nós?",
+        ref: "Romanos 8:31"
+      }
+    ];
+
+    const diasSemana = [
+      "Domingo",
+      "Segunda-feira",
+      "Terça-feira",
+      "Quarta-feira",
+      "Quinta-feira",
+      "Sexta-feira",
+      "Sábado"
+    ];
+
+    const hoje = new Date();
+    const inicio = new Date("2026-04-27");
+    const limite = new Date("2050-12-31");
+
+    if (hoje < inicio || hoje > limite) {
+      document.getElementById("frase").innerText = "Período disponível de 27/04/2026 até 31/12/2050.";
+      document.getElementById("versiculo").innerText = "";
+    } else {
+      const diferenca = Math.floor((hoje - inicio) / (1000 * 60 * 60 * 24));
+      const mensagem = mensagens[diferenca % mensagens.length];
+
+      const dia = String(hoje.getDate()).padStart(2, '0');
+      const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+      const ano = hoje.getFullYear();
+      const semana = diasSemana[hoje.getDay()];
+
+      document.getElementById("data").innerText = `${dia}/${mes}/${ano} - ${semana}`;
+      document.getElementById("frase").innerText = mensagem.texto;
+      document.getElementById("versiculo").innerText = mensagem.ref;
+      document.body.style.backgroundImage = `url('${fundos[diferenca % fundos.length]}')`;
+    }
+  </script>
+</body>
+</html>
